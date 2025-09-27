@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.ui.CalendarController">
+   <top>
+      <VBox spacing="10.0">
+         <children>
+            <!-- Header with title and overdue counter -->
+            <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #4a7c59; -fx-padding: 15px;">
+               <children>
+                  <Label styleClass="header" text="Plant Care Assistant" textFill="WHITE" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="overdueCountLabel" styleClass="overdue-label" text="5 overdue" visible="false" />
+               </children>
+            </HBox>
+            
+            <!-- Enhanced toolbar with new buttons -->
+            <ToolBar style="-fx-spacing: 10px; -fx-padding: 10px;">
+               <items>
+                  <!-- Navigation -->
+                  <Button fx:id="prevMonthBtn" text="◀ Previous" />
+                  <Label fx:id="monthYearLabel" styleClass="subheader" text="January 2024" />
+                  <Button fx:id="nextMonthBtn" text="Next ▶" />
+                  
+                  <Separator orientation="VERTICAL" />
+                  
+                  <!-- Action buttons with enhanced styling -->
+                  <Button fx:id="quickAddBtn" styleClass="quick-add" text="+ Quick Add Task" />
+                  <Button fx:id="templatesBtn" styleClass="templates" text="📋 Templates" />
+                  <Button fx:id="overdueBtn" styleClass="overdue" text="⚠ Overdue Tasks" />
+                  
+                  <Separator orientation="VERTICAL" />
+                  
+                  <!-- View buttons -->
+                  <Button fx:id="taskListBtn" text="📋 Task List" />
+                  <Button fx:id="reportsBtn" text="📊 Reports" />
+               </items>
+            </ToolBar>
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </VBox>
+   </top>
+   
+   <center>
+      <!-- Enhanced calendar grid with better spacing -->
+      <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background-color: #fafafa;">
+         <content>
+            <VBox spacing="10.0">
+               <children>
+                  <GridPane fx:id="calendarGrid" hgap="2.0" vgap="2.0" 
+                           style="-fx-background-color: white; -fx-background-radius: 8px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);">
+                  </GridPane>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   
+   <bottom>
+      <!-- Status bar -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #f5f5f5; -fx-border-color: #e0e0e0; -fx-border-width: 1px 0 0 0; -fx-padding: 8px 15px;">
+         <children>
+            <Label text="Plant Care Assistant v1.0" textFill="#666666" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="Click on calendar days to view tasks" textFill="#999999" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

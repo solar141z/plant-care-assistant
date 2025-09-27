@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.ui.TaskListController">
+    <top>
+        <!-- Split toolbar into two rows for better space management -->
+        <VBox>
+            <!-- First row: Filters -->
+            <HBox spacing="8" styleClass="task-list-header">
+                <Label text="From:" styleClass="toolbar-label" minWidth="50"/>
+                <DatePicker fx:id="fromDatePicker" maxWidth="120" />
+                <Label text="To:" styleClass="toolbar-label" minWidth="50" />
+                <DatePicker fx:id="toDatePicker" maxWidth="120" />
+                <Label text="Plant:" styleClass="toolbar-label" minWidth="50" />
+                <ComboBox fx:id="plantComboBox" promptText="All" prefWidth="100" HBox.hgrow="ALWAYS"/>
+                <Label text="Activity:" styleClass="toolbar-label" minWidth="50" />
+                <ComboBox fx:id="activityComboBox" promptText="All" prefWidth="100" HBox.hgrow="ALWAYS"/>
+                <Label text="Search:" styleClass="toolbar-label" minWidth="50" />
+                <TextField fx:id="searchField" promptText="Keyword" minWidth="50" HBox.hgrow="ALWAYS"/>
+
+            </HBox>
+
+            <!-- Second row: Actions -->
+            <HBox spacing="8" styleClass="task-list-header">
+                <Button fx:id="filterBtn" text="Filter"/>
+                <Button fx:id="markDoneBtn" text="Mark Done"/>
+                <Button fx:id="reportsBtn" text="Reports"/>
+
+                <Separator orientation="VERTICAL"/>
+                <Button fx:id="exportTasksBtn" text="Export Tasks" styleClass="button export-button"/>
+                <Button fx:id="importTasksBtn" text="Import Tasks" styleClass="button import-button"/>
+
+                <Separator orientation="VERTICAL"/>
+                <Button fx:id="exportPlantsBtn" text="Export Plants" styleClass="button export-button"/>
+                <Button fx:id="importPlantsBtn" text="Import Plants" styleClass="button import-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="taskTable">
+            <columns>
+                <TableColumn fx:id="colId"       text="ID"       prefWidth="50"/>
+                <TableColumn fx:id="colPlant"    text="Plant"    prefWidth="120"/>
+                <TableColumn fx:id="colActivity" text="Activity" prefWidth="120"/>
+                <TableColumn fx:id="colInterval" text="Interval" prefWidth="80"/>
+                <TableColumn fx:id="colNextDue"  text="Next Due" prefWidth="110"/>
+                <TableColumn fx:id="colCompleted" text="Done"     prefWidth="70"/>
+                <TableColumn fx:id="colCompletedDate" text="Done Date" prefWidth="110"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

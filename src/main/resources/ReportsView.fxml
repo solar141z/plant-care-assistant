@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.ui.ReportsController">
+    <top>
+        <HBox spacing="10" style="-fx-padding:10;">
+            <Label text="From:"/><DatePicker fx:id="fromPicker"/>
+            <Label text="To:"/><DatePicker fx:id="toPicker"/>
+            <Button fx:id="refreshBtn" text="Refresh"/>
+            <Separator orientation="VERTICAL"/>
+            <Button fx:id="exportPNGBtn" text="Export Charts (PNG)"/>
+            <Button fx:id="exportCSVBtn" text="Export Metrics (CSV)"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane>
+            <tabs>
+                <Tab text="Completion Rate">
+                    <content>
+                        <LineChart fx:id="rateChart">
+                            <xAxis>
+                                <CategoryAxis label="Month"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Completion %"/>
+                            </yAxis>
+                        </LineChart>
+                    </content>
+                </Tab>
+                <Tab text="Activity Distribution">
+                    <content>
+                        <PieChart fx:id="activityPie"/>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

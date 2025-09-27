@@ -1,0 +1,426 @@
+/* Enhanced Plant Care Assistant Styles */
+
+/* Root colors and variables */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+
+    /* Color palette */
+    -fx-primary-green: #4a7c59;
+    -fx-light-green: #8bc34a;
+    -fx-accent-green: #66bb6a;
+    -fx-success-green: #4caf50;
+    -fx-warning-orange: #ff9800;
+    -fx-error-red: #f44336;
+    -fx-background: #fafafa;
+    -fx-card-background: white;
+    -fx-text-primary: #333333;
+    -fx-text-secondary: #666666;
+    -fx-border-light: #e0e0e0;
+    -fx-shadow: rgba(0,0,0,0.1);
+}
+
+/* General application styling */
+.application {
+    -fx-background-color: -fx-background;
+}
+
+/* Enhanced buttons */
+.button {
+    -fx-background-color: -fx-primary-green;
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, -fx-shadow, 2, 0, 0, 1);
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: derive(-fx-primary-green, -10%);
+    -fx-effect: dropshadow(gaussian, -fx-shadow, 3, 0, 0, 2);
+}
+
+.button:pressed {
+    -fx-background-color: derive(-fx-primary-green, -20%);
+    -fx-effect: innershadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+/* Special button variants */
+.button.quick-add {
+    -fx-background-color: -fx-accent-green;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 20px;
+}
+
+.button.templates {
+    -fx-background-color: #9c27b0;
+}
+
+.button.overdue {
+    -fx-background-color: -fx-error-red;
+    -fx-effect: dropshadow(gaussian, rgba(244, 67, 54, 0.3), 3, 0, 0, 2);
+}
+
+.button.today-filter {
+    -fx-background-color: #2196f3;
+}
+
+.button.week-filter {
+    -fx-background-color: #ff9800;
+}
+
+/* Enhanced Calendar Styles */
+.calendar-header {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: -fx-primary-green;
+    -fx-padding: 8px;
+    -fx-alignment: center;
+    -fx-background-color: #f0f8f0;
+    -fx-border-color: -fx-border-light;
+    -fx-border-width: 0 0 2px 0;
+}
+
+.calendar-cell {
+    -fx-background-color: -fx-card-background;
+    -fx-border-color: -fx-border-light;
+    -fx-border-width: 1px;
+    -fx-padding: 8px;
+    -fx-min-height: 80px;
+    -fx-max-height: 80px;
+    -fx-min-width: 100px;
+    -fx-alignment: top-left;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 1, 0, 0, 1);
+}
+
+.calendar-cell:hover,
+.calendar-cell-hover {
+    -fx-background-color: #f5faf5;
+    -fx-effect: dropshadow(gaussian, -fx-shadow, 3, 0, 0, 2);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.calendar-cell.today-cell {
+    -fx-background-color: #e8f5e8;
+    -fx-border-color: -fx-primary-green;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(74, 124, 89, 0.3), 4, 0, 0, 2);
+}
+
+.calendar-cell.past-cell {
+    -fx-background-color: #f9f9f9;
+    -fx-opacity: 0.8;
+}
+
+.calendar-cell.has-overdue {
+    -fx-border-color: -fx-error-red;
+    -fx-border-width: 2px;
+    -fx-background-color: #ffebee;
+}
+
+.calendar-date {
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: -fx-text-primary;
+}
+
+.task-count {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fx-text-secondary;
+    -fx-background-color: #e3f2fd;
+    -fx-background-radius: 10px;
+    -fx-padding: 2px 6px;
+    -fx-margin: 4px 0 0 0;
+}
+
+.task-count.overdue-tasks {
+    -fx-background-color: -fx-error-red;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Overdue counter label */
+.overdue-label {
+    -fx-background-color: -fx-error-red;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12px;
+    -fx-padding: 4px 8px;
+    -fx-font-size: 12px;
+}
+
+/* Enhanced Table Styles */
+.table-view {
+    -fx-background-color: -fx-card-background;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, -fx-shadow, 4, 0, 0, 2);
+}
+
+.table-view .column-header {
+    -fx-background-color: -fx-primary-green;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 8px;
+}
+
+.table-view .column-header:hover {
+    -fx-background-color: derive(-fx-primary-green, -10%);
+}
+
+.table-row-cell {
+    -fx-border-color: transparent transparent -fx-border-light transparent;
+    -fx-border-width: 1px;
+}
+
+.table-row-cell.overdue-row {
+    -fx-background-color: #ffebee;
+    -fx-border-color: transparent transparent #ffcdd2 transparent;
+}
+
+.table-row-cell.overdue-row:hover {
+    -fx-background-color: #ffcdd2;
+}
+
+.table-row-cell.today-row {
+    -fx-background-color: #e8f5e8;
+    -fx-border-color: transparent transparent #c8e6c8 transparent;
+}
+
+.table-row-cell.completed-row {
+    -fx-background-color: #f1f8e9;
+    -fx-text-fill: #689f38;
+}
+
+.table-row-cell.completed-row .table-cell {
+    -fx-text-fill: #689f38;
+}
+
+/* Enhanced Form Controls */
+.text-field, .combo-box {
+    -fx-background-color: -fx-card-background;
+    -fx-border-color: -fx-border-light;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: -fx-accent-green;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(102, 187, 106, 0.3), 3, 0, 0, 1);
+}
+
+.date-picker {
+    -fx-background-color: -fx-card-background;
+}
+
+.date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-border-light;
+}
+
+/* Enhanced Labels */
+.label {
+    -fx-text-fill: -fx-text-primary;
+    -fx-font-size: 13px;
+}
+
+.label.header {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-primary-green;
+    -fx-padding: 0 0 10px 0;
+}
+
+.label.subheader {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-text-primary;
+    -fx-padding: 5px 0;
+}
+
+/* Enhanced Dialog Styling */
+.dialog-pane {
+    -fx-background-color: -fx-card-background;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 4);
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -fx-primary-green;
+    -fx-background-radius: 12px 12px 0 0;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
+
+.dialog-pane .content {
+    -fx-padding: 20px;
+}
+
+/* Enhanced List Views */
+.list-view {
+    -fx-background-color: -fx-card-background;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -fx-border-light transparent;
+    -fx-padding: 8px 12px;
+}
+
+.list-cell:hover {
+    -fx-background-color: #f5faf5;
+}
+
+.list-cell:selected {
+    -fx-background-color: -fx-accent-green;
+    -fx-text-fill: white;
+}
+
+/* Enhanced Text Areas */
+.text-area {
+    -fx-background-color: -fx-card-background;
+    -fx-border-color: -fx-border-light;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+}
+
+.text-area:focused {
+    -fx-border-color: -fx-accent-green;
+    -fx-border-width: 2px;
+}
+
+.text-area .content {
+    -fx-background-color: transparent;
+}
+
+/* Chart Enhancements */
+.chart {
+    -fx-background-color: -fx-card-background;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, -fx-shadow, 4, 0, 0, 2);
+    -fx-padding: 16px;
+}
+
+.chart-title {
+    -fx-text-fill: -fx-primary-green;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+/* Enhanced Toolbar */
+.tool-bar {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f5f5f5);
+    -fx-border-color: transparent transparent -fx-border-light transparent;
+    -fx-border-width: 1px;
+    -fx-padding: 8px;
+    -fx-spacing: 8px;
+}
+
+/* Enhanced Menu Bar */
+.menu-bar {
+    -fx-background-color: -fx-primary-green;
+}
+
+.menu-bar .menu {
+    -fx-text-fill: white;
+}
+
+.menu-bar .menu:hover {
+    -fx-background-color: derive(-fx-primary-green, -15%);
+}
+
+/* Enhanced Progress Indicators */
+.progress-bar .bar {
+    -fx-background-color: -fx-accent-green;
+    -fx-background-radius: 4px;
+}
+
+.progress-bar .track {
+    -fx-background-color: #e0e0e0;
+    -fx-background-radius: 4px;
+}
+
+/* Enhanced Scroll Bars */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: rgba(0,0,0,0.3);
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: rgba(0,0,0,0.5);
+}
+
+/* Enhanced Separators */
+.separator {
+    -fx-background-color: -fx-border-light;
+}
+
+/* Enhanced Tooltips */
+.tooltip {
+    -fx-background-color: rgba(0,0,0,0.8);
+    -fx-text-fill: white;
+    -fx-background-radius: 6px;
+    -fx-font-size: 12px;
+    -fx-padding: 6px 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);
+}
+
+/* Animation classes */
+.fade-in {
+    -fx-opacity: 0;
+}
+
+/* Responsive design for different screen sizes */
+.root {
+    -fx-font-size: 13px;
+}
+
+@media screen and (max-width: 1024px) {
+    .root {
+        -fx-font-size: 12px;
+    }
+
+    .calendar-cell {
+        -fx-min-height: 60px;
+        -fx-max-height: 60px;
+        -fx-min-width: 80px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .root {
+        -fx-font-size: 11px;
+    }
+
+    .calendar-cell {
+        -fx-min-height: 50px;
+        -fx-max-height: 50px;
+        -fx-min-width: 70px;
+    }
+
+    .button {
+        -fx-padding: 6px 12px;
+    }
+}
