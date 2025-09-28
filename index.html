@@ -18,18 +18,68 @@
     .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#34d399,#10b981);display:flex;align-items:center;justify-content:center;color:#04201a;font-weight:700;font-size:20px}
     h1{margin:0;font-size:22px}
     p.lead{color:var(--muted);margin-top:6px}
-    .buttons{display:flex;gap:12px;margin-top:18px}
-    .btn{background:var(--accent);color:#052018;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:10px}
+    .buttons{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{background:var(--accent);color:#052018;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;min-width:fit-content}
     .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#dbeafe}
     .btn.ghost{background:transparent;color:var(--muted);border-radius:10px;padding:10px}
     .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:22px}
     .section-title{font-weight:700;margin-bottom:8px}
     .meta{background:var(--glass);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
     ul{padding-left:18px;color:var(--muted)}
-    code{background:rgba(255,255,255,0.03);padding:4px 6px;border-radius:6px;color:#bde0d3}
+    li{margin-bottom:4px}
+    code{background:rgba(255,255,255,0.03);padding:4px 6px;border-radius:6px;color:#bde0d3;word-break:break-all}
+    pre{background:#041022;padding:12px;border-radius:8px;color:#bde0d3;margin-top:8px;overflow-x:auto;font-size:13px}
     footer{margin-top:18px;color:var(--muted);font-size:13px}
     .danger{color:#fca5a5}
-    @media (max-width:880px){.grid{grid-template-columns:1fr}.wrap{margin:18px;padding:18px}}
+    
+    /* Enhanced responsive breakpoints */
+    @media (max-width:1024px){
+      .wrap{max-width:100%;margin:32px;padding:24px}
+    }
+    
+    @media (max-width:880px){
+      .grid{grid-template-columns:1fr}
+      .wrap{margin:24px 16px;padding:20px}
+      h1{font-size:20px}
+      .buttons{justify-content:center}
+    }
+    
+    @media (max-width:640px){
+      .wrap{margin:16px 12px;padding:16px}
+      .card{padding:20px}
+      header{flex-direction:column;text-align:center;gap:12px}
+      .logo{width:56px;height:56px;font-size:18px}
+      h1{font-size:18px}
+      .buttons{flex-direction:column;align-items:stretch}
+      .btn{justify-content:center;padding:14px 20px}
+      .grid{gap:16px;margin-top:16px}
+      .section-title{font-size:16px}
+      pre{font-size:12px;padding:10px}
+    }
+    
+    @media (max-width:480px){
+      .wrap{margin:12px 8px;padding:12px}
+      .card{padding:16px}
+      h1{font-size:16px}
+      .logo{width:48px;height:48px;font-size:16px}
+      .section-title{font-size:15px}
+      .meta{padding:10px}
+      ul, ol{padding-left:16px}
+      pre{padding:8px;font-size:11px}
+    }
+    
+    /* Touch-friendly improvements */
+    @media (hover: none) and (pointer: coarse) {
+      .btn{padding:16px 20px;min-height:48px}
+      .btn.ghost{padding:12px}
+    }
+    
+    /* Landscape phone adjustments */
+    @media (max-width:880px) and (orientation:landscape) and (max-height:500px){
+      .wrap{margin:16px}
+      header{flex-direction:row}
+      .logo{width:48px;height:48px;font-size:16px}
+    }
   </style>
 </head>
 <body>
@@ -43,7 +93,7 @@
     </header>
 
     <div class="buttons">
-      <a class="btn" href="https://github.com/solar141z/plant-care-assistant/releases/download/v1.0.0/PlantCareAssistant-1.0.0.exe" download>
+      <a class="btn" href="https://github.com/solar141z/plant-care-assistant/releases/download/v1.0.0/plant-care-assistant-1.0-SNAPSHOT-x86_64.exe" download>
         ⬇️ Download Windows installer
       </a>
       <a class="btn secondary" href="https://github.com/solar141z/plant-care-assistant/releases" target="_blank" rel="noopener">📦 View release on GitHub</a>
@@ -85,7 +135,7 @@
 
           <h3 style="margin:6px 0">Advanced (run the JAR)</h3>
           <p class="lead" style="margin:0">If you prefer, run the runnable JAR directly (requires Java 17+ with JavaFX modules available):</p>
-          <pre style="background:#041022;padding:10px;border-radius:8px;color:#bde0d3;margin-top:8px">java --module-path /path/to/javafx/lib --add-modules javafx.controls,javafx.fxml -jar plant-care-assistant-1.0-SNAPSHOT.jar</pre>
+          <pre>java --module-path /path/to/javafx/lib --add-modules javafx.controls,javafx.fxml -jar plant-care-assistant-1.0-SNAPSHOT.jar</pre>
         </div>
       </section>
 
@@ -101,7 +151,7 @@
         <div class="meta" style="margin-top:12px">
           <h3 style="margin-top:0">Security & Checksums</h3>
           <p style="margin:0;color:var(--muted)">For safety, add SHA256 checksums for each asset here. To generate locally:</p>
-          <pre style="background:#041022;padding:10px;border-radius:8px;color:#bde0d3;margin-top:8px">certutil -hashfile PlantCareAssistant-1.0.0.exe SHA256</pre>
+          <pre>certutil -hashfile plant-care-assistant-1.0-SNAPSHOT-x86_64.exe SHA256</pre>
         </div>
 
         <div class="meta" style="margin-top:12px">
