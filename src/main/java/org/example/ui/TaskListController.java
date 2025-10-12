@@ -16,6 +16,7 @@ import org.example.dao.impl.TaskDAOImpl;
 import org.example.model.Plant;
 import org.example.model.Task;
 import org.example.util.CSVUtil;
+import org.example.ui.CalendarController;
 
 import java.io.File;
 import java.sql.SQLException;
@@ -49,7 +50,7 @@ public class TaskListController {
     private final Map<Integer, String> plantNameCache = new HashMap<>();
     
     // NEW: Reference to calendar controller for auto-refresh
-    private Object calendarController; // You can replace with actual CalendarController type
+    private CalendarController calendarController;
 
     @FXML
     public void initialize() {
@@ -98,7 +99,10 @@ public class TaskListController {
         ContextMenu contextMenu = new ContextMenu();
         
         MenuItem markDoneItem = new MenuItem("Mark as Done");
-        markDoneItem.setOnAction(e -> markSelectedAsDone());
+		markDoneItem.setOnAction(e -> markSelectedAsDone());
+        
+        MenuItem markUndoneItem = new MenuItem("Mark as Undone");
+        markUndoneItem.setOnAction(e -> markSelectedAsUndone());
         
         MenuItem editTaskItem = new MenuItem("Edit Task");
         editTaskItem.setOnAction(e -> editSelectedTask());
@@ -114,7 +118,7 @@ public class TaskListController {
             applyFilter();
         });
         
-        contextMenu.getItems().addAll(markDoneItem, editTaskItem, deleteTaskItem, separator, refreshItem);
+        contextMenu.getItems().addAll(markDoneItem, markUndoneItem, editTaskItem, deleteTaskItem, separator, refreshItem);
         
         // Show context menu only when right-clicking on a row
         taskTable.setRowFactory(tv -> {
@@ -138,6 +142,10 @@ public class TaskListController {
                     
                     // Set context menu for rows with data
                     row.setContextMenu(contextMenu);
+                    
+                    // Dynamically show/hide menu items based on task status
+                    markDoneItem.setVisible(!newItem.isCompleted());
+                    markUndoneItem.setVisible(newItem.isCompleted());
                 }
             });
             
@@ -218,7 +226,7 @@ public class TaskListController {
 
     // NEW: Set calendar controller reference for auto-refresh
     public void setCalendarController(Object calendarController) {
-        this.calendarController = calendarController;
+        this.calendarController = (CalendarController) calendarController;
     }
 
     private void setupTableColumns() {
@@ -349,7 +357,7 @@ public class TaskListController {
         applyFilter();
     }
 
-    // MODIFIED: Enhanced mark as done with calendar refresh
+    //  mark as done with calendar refresh
     private void markSelectedAsDone() {
         Task sel = taskTable.getSelectionModel().getSelectedItem();
         if (sel == null) { 
@@ -363,19 +371,59 @@ public class TaskListController {
         }
         
         try {
-            if (taskDAO.markDone(sel.getId(), LocalDate.now())) {
-                sel.setCompleted(true);
-                sel.setCompletedDate(LocalDate.now());
-                taskTable.refresh();
-                
-                // NEW: Refresh calendar after marking as done
-                refreshCalendarIfAvailable();
-                
-                info("Mark Done", "Task #" + sel.getId() + " marked as done.");
+            LocalDate originalDue = sel.getNextDue();
+            LocalDate completionDate = originalDue;
+            LocalDate nextDue = completionDate.plusDays(sel.getIntervalDays());
+            
+            if (taskDAO.markDone(sel.getId(), completionDate)) {
+                // Reload data to show the updated task with new due date
+                reloadDataAndRefreshCalendar();
+                info("Mark Done", 
+                    "Task completed successfully!\n" +
+                    "• Original due: " + originalDue + "\n" +
+                    "• Completed on: " + completionDate + "\n" +
+                    "• Next due: " + nextDue);
             }
         } catch (SQLException ex) {
             error("Mark Done Failed", ex.getMessage());
             ex.printStackTrace();
+        }
+    }
+
+    // NEW: Mark selected task as undone (restores to previous state)
+    private void markSelectedAsUndone() {
+        Task sel = taskTable.getSelectionModel().getSelectedItem();
+        if (sel == null) { 
+            info("Mark Undone", "Please select a task in the table."); 
+            return; 
+        }
+        
+        if (!sel.isCompleted()) {
+            info("Mark Undone", "Task #" + sel.getId() + " is not completed.");
+            return;
+        }
+        
+        // Confirmation dialog since this affects the task history
+        Alert confirmDialog = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmDialog.setTitle("Undo Task Completion");
+        confirmDialog.setHeaderText("Confirm Undo");
+        confirmDialog.setContentText("Are you sure you want to undo the completion of this task?\n" +
+                "This will restore the task to its previous due date and remove the completion record.");
+        
+        Optional<ButtonType> result = confirmDialog.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                if (taskDAO.markUndone(sel.getId())) {
+                    // Reload data to show the restored task state
+                    reloadDataAndRefreshCalendar();
+                    info("Mark Undone", "Task completion undone successfully.\nTask restored to previous state.");
+                } else {
+                    info("Mark Undone", "Could not undo task completion.\nNo completion history found for this task.");
+                }
+            } catch (SQLException ex) {
+                error("Mark Undone Failed", ex.getMessage());
+                ex.printStackTrace();
+            }
         }
     }
 
